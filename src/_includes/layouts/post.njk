@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+---
+{% set ptags = tags | topicTags %}
+<article class="post">
+  <header class="post-header wrap narrow">
+    <div class="meta">
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
+      <span class="dot">/</span>
+      <span>{{ content | readingTime }}</span>
+      {% if draft %}<span class="dot">/</span><span class="draft-badge">DRAFT</span>{% endif %}
+    </div>
+    <h1 class="post-title">{{ title }}</h1>
+    {% if excerpt %}<p class="post-lede">{{ excerpt }}</p>{% endif %}
+    <div class="post-tags">
+      {% for t in ptags %}<a class="tag" href="/topic/{{ t | slugify }}/">#{{ t }}</a>{% endfor %}
+    </div>
+  </header>
+
+  {% if cover %}
+  <figure class="post-cover wrap"><img src="{{ cover }}" alt="{{ coverAlt or '' }}"></figure>
+  {% endif %}
+
+  <div class="prose wrap narrow">
+    {{ content | safe }}
+  </div>
+
+  {% set prev = collections.posts | getPreviousCollectionItem %}
+  {% set next = collections.posts | getNextCollectionItem %}
+  <nav class="post-nav wrap narrow" aria-label="More posts">
+    {% if prev %}<a class="pn prev" href="{{ prev.url }}"><span class="mono muted">← older</span>{{ prev.data.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a class="pn next" href="{{ next.url }}"><span class="mono muted">newer →</span>{{ next.data.title }}</a>{% endif %}
+  </nav>
+</article>

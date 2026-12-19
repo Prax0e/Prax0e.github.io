@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d131c">
+  {% set pageTitle = (title + " · " + site.title) if title else (site.title + " · " + site.tagline) %}
+  {% set pageDesc = excerpt or description or site.description %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDesc }}">
+  <meta property="og:title" content="{{ title or site.title }}">
+  <meta property="og:description" content="{{ pageDesc }}">
+  <meta property="og:type" content="{{ 'article' if layout == 'layouts/post.njk' else 'website' }}">
+  <meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
+  {% if cover %}<meta property="og:image" content="{{ cover | absoluteUrl(site.url) }}">{% endif %}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/"><span class="prompt">$</span> {{ site.title }}<span class="cursor">_</span></a>
+      <nav aria-label="Main">
+        {% for item in site.nav %}
+          <a href="{{ item.url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% endfor %}
+        <a class="nav-rss" href="/feed.xml">RSS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p>© {{ build.year }} {{ site.author.name }}</p>
+        {% if site.pgp.fingerprint %}
+          <p class="mono small">PGP <a href="{{ site.pgp.keyUrl }}">{{ site.pgp.fingerprint }}</a></p>
+        {% endif %}
+        {% if collections.posts | length %}
+          <p class="mono small muted">last entry: {{ collections.posts[collections.posts.length - 1].date | isoDate }}</p>
+        {% endif %}
+      </div>
+      <div class="footer-links">
+        <a href="/archive/">Archive</a>
+        <a href="/topics/">Topics</a>
+        <a href="/about/">About</a>
+        <span class="sep"></span>
+        {% for s in site.social %}<a href="{{ s.url }}">{{ s.label }}</a>{% endfor %}
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

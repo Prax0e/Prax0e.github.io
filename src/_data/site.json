@@ -1,0 +1,52 @@
+{
+  "title": "prax0e",
+  "tagline": "Notes from the bench: hardware, automotive and embedded security research.",
+  "description": "Hardware hacking, automotive security, IoT and embedded exploitation write-ups by Prateek Bhagat.",
+  "url": "https://prax0e.github.io",
+  "author": {
+    "name": "Prateek Bhagat",
+    "handle": "Prax0e"
+  },
+  "language": "en",
+  "postsPerPage": 10,
+  "nav": [
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "Topics",
+      "url": "/topics/"
+    },
+    {
+      "label": "Archive",
+      "url": "/archive/"
+    },
+    {
+      "label": "Cheatsheets",
+      "url": "https://github.com/Prax0e/Pentest-cheatsheets"
+    },
+    {
+      "label": "About",
+      "url": "/about/"
+    }
+  ],
+  "social": [
+    {
+      "label": "RSS",
+      "url": "/feed.xml"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Prax0e"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/prateek-bhagat-x0e"
+    }
+  ],
+  "pgp": {
+    "fingerprint": "",
+    "keyUrl": ""
+  }
+}

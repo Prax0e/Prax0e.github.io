@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="monospace">
+  <rect width="640" height="300" fill="#0f3d2e"/>
+  <g stroke="#1f6b4f" stroke-width="3" fill="none">
+    <path d="M40 60 H220 V140 H330"/><path d="M40 240 H180 V190 H330"/>
+    <path d="M470 150 H600 V60"/><path d="M470 170 H560 V250 H420"/>
+  </g>
+  <rect x="330" y="100" width="140" height="120" rx="6" fill="#111" stroke="#444"/>
+  <text x="400" y="165" fill="#aaa" font-size="16" text-anchor="middle">SoC</text>
+  <rect x="80" y="110" width="90" height="50" rx="4" fill="#1a1a1a" stroke="#444"/>
+  <text x="125" y="140" fill="#888" font-size="12" text-anchor="middle">SPI NOR</text>
+  <g fill="#d4af37"><circle cx="520" cy="90" r="7"/><circle cx="545" cy="90" r="7"/><circle cx="570" cy="90" r="7"/><circle cx="595" cy="90" r="7"/></g>
+  <circle cx="557" cy="90" r="34" fill="none" stroke="#f5b94a" stroke-width="3" stroke-dasharray="6 5"/>
+  <text x="557" y="145" fill="#f5b94a" font-size="14" text-anchor="middle">J3</text>
+</svg>

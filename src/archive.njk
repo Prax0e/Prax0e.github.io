@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+title: Archive
+permalink: /archive/
+---
+<section class="wrap section page-head">
+  <p class="mono eyebrow">// all entries</p>
+  <h1 class="page-title">Archive</h1>
+</section>
+<section class="wrap narrow section">
+  {% for group in collections.postsByYear %}
+    <h2 class="archive-year mono">{{ group.year }}</h2>
+    <ul class="archive-list">
+      {% for post in group.posts %}
+        {% set ptags = post.data.tags | topicTags %}
+        <li>
+          <time class="mono muted" datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+          <a href="{{ post.url }}">{{ post.data.title }}</a>
+          {% if ptags[0] %}<a class="tag" href="/topic/{{ ptags[0] | slugify }}/">{{ ptags[0] }}</a>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</section>

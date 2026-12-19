@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.topics
+  size: 1
+  alias: topic
+permalink: "/topic/{{ topic.name | slugify }}/"
+eleventyComputed:
+  title: "{{ topic.name }}"
+---
+<section class="wrap section page-head">
+  <p class="mono eyebrow">// topic</p>
+  <h1 class="page-title" style="--hue: {{ topic.name | tagHue }}">#{{ topic.name }}</h1>
+  <p class="muted">{{ topic.count }} {{ "entry" if topic.count == 1 else "entries" }}</p>
+</section>
+<section class="wrap section">
+  <div class="feed">
+    {% for post in collections[topic.name] | reverse %}{% include "card.njk" %}{% endfor %}
+  </div>
+</section>

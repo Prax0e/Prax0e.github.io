@@ -1,0 +1,42 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.posts
+  size: 10
+  reverse: true
+  alias: posts
+permalink: "{% if pagination.pageNumber > 0 %}/page/{{ pagination.pageNumber + 1 }}/{% else %}/{% endif %}"
+---
+{% if pagination.pageNumber == 0 %}
+<section class="hero">
+  <div class="wrap">
+    <p class="mono eyebrow">// security research log</p>
+    <h1 class="hero-title">{{ site.title }}</h1>
+    <p class="hero-tagline">{{ site.tagline }}</p>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2 class="section-title"><span class="mono">01</span> Research topics</h2>
+  <ul class="topic-list">
+    {% for t in collections.topics %}
+      <li><a href="/topic/{{ t.name | slugify }}/" style="--hue: {{ t.name | tagHue }}">{{ t.name }} <span class="count">{{ t.count }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="wrap section">
+  <h2 class="section-title"><span class="mono">{{ "02" if pagination.pageNumber == 0 else "--" }}</span> Latest dispatches</h2>
+  <div class="feed">
+    {% for post in posts %}{% include "card.njk" %}{% endfor %}
+  </div>
+
+  {% if pagination.pages.length > 1 %}
+  <nav class="pager" aria-label="Pagination">
+    {% if pagination.href.previous %}<a href="{{ pagination.href.previous }}">← Newer posts</a>{% else %}<span></span>{% endif %}
+    <span class="mono muted">Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages.length }}</span>
+    {% if pagination.href.next %}<a href="{{ pagination.href.next }}">Older posts →</a>{% else %}<span></span>{% endif %}
+  </nav>
+  {% endif %}
+</section>

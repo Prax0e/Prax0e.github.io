@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+title: Topics
+permalink: /topics/
+---
+<section class="wrap section page-head">
+  <p class="mono eyebrow">// index</p>
+  <h1 class="page-title">Topics</h1>
+</section>
+<section class="wrap section">
+  <ul class="topic-list big">
+    {% for t in collections.topics %}
+      <li><a href="/topic/{{ t.name | slugify }}/" style="--hue: {{ t.name | tagHue }}">{{ t.name }} <span class="count">{{ t.count }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
