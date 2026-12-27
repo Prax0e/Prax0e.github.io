@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 470" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">
+  <rect width="780" height="470" fill="#0d131c"/>
+  <defs>
+    <marker id="k" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8796ab"/></marker>
+    <marker id="kr" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#f87171"/></marker>
+  </defs>
+  <text x="40" y="36" fill="#f1f5fa" font-size="18">From passphrase to MIC</text>
+  <!-- inputs -->
+  <rect x="40" y="60" width="200" height="54" rx="8" fill="#151e2b" stroke="#243246"/>
+  <text x="140" y="83" fill="#d6dee9" font-size="14" text-anchor="middle">passphrase + SSID</text>
+  <text x="140" y="102" fill="#8796ab" font-size="12" text-anchor="middle">the only secret</text>
+  <!-- PBKDF2 -->
+  <rect x="300" y="60" width="200" height="54" rx="8" fill="#10251c" stroke="#1f6b4f"/>
+  <text x="400" y="83" fill="#5eead4" font-size="14" text-anchor="middle">PBKDF2-SHA1</text>
+  <text x="400" y="102" fill="#8796ab" font-size="12" text-anchor="middle">4096 iterations</text>
+  <!-- PMK -->
+  <rect x="560" y="60" width="180" height="54" rx="8" fill="#151e2b" stroke="#243246"/>
+  <text x="650" y="83" fill="#d6dee9" font-size="14" text-anchor="middle">PMK</text>
+  <text x="650" y="102" fill="#8796ab" font-size="12" text-anchor="middle">256-bit</text>
+  <line x1="240" y1="87" x2="298" y2="87" stroke="#8796ab" stroke-width="2" marker-end="url(#k)"/>
+  <line x1="500" y1="87" x2="558" y2="87" stroke="#8796ab" stroke-width="2" marker-end="url(#k)"/>
+  <!-- down to PRF -->
+  <line x1="650" y1="114" x2="650" y2="150" stroke="#8796ab" stroke-width="2" marker-end="url(#k)"/>
+  <!-- PRF inputs -->
+  <rect x="300" y="152" width="440" height="58" rx="8" fill="#10251c" stroke="#1f6b4f"/>
+  <text x="520" y="176" fill="#5eead4" font-size="14" text-anchor="middle">PRF-384 ( PMK, ANonce, SNonce, AP MAC, STA MAC )</text>
+  <text x="520" y="196" fill="#8796ab" font-size="12" text-anchor="middle">the nonces and MACs come from the handshake, in the clear</text>
+  <!-- PTK -->
+  <rect x="300" y="238" width="440" height="52" rx="8" fill="#151e2b" stroke="#243246"/>
+  <text x="520" y="262" fill="#d6dee9" font-size="14" text-anchor="middle">PTK  =  KCK  |  KEK  |  TK</text>
+  <text x="520" y="280" fill="#8796ab" font-size="12" text-anchor="middle">KCK keys the MIC; TK encrypts data</text>
+  <line x1="520" y1="210" x2="520" y2="236" stroke="#8796ab" stroke-width="2" marker-end="url(#k)"/>
+  <!-- MIC -->
+  <rect x="300" y="314" width="440" height="48" rx="8" fill="#151e2b" stroke="#243246"/>
+  <text x="520" y="343" fill="#d6dee9" font-size="14" text-anchor="middle">MIC over EAPOL message 2  (keyed by KCK)</text>
+  <line x1="520" y1="290" x2="520" y2="312" stroke="#8796ab" stroke-width="2" marker-end="url(#k)"/>
+  <!-- attacker loop -->
+  <rect x="40" y="238" width="230" height="192" rx="8" fill="#2a1414" stroke="#8a3b3b"/>
+  <text x="155" y="266" fill="#f87171" font-size="14" text-anchor="middle">offline guess</text>
+  <text x="56" y="294" fill="#d6dee9" font-size="12">1. pick a candidate</text>
+  <text x="56" y="316" fill="#d6dee9" font-size="12">2. derive PMK, then PTK</text>
+  <text x="56" y="338" fill="#d6dee9" font-size="12">3. recompute the MIC</text>
+  <text x="56" y="360" fill="#d6dee9" font-size="12">4. compare to the capture</text>
+  <text x="56" y="392" fill="#f87171" font-size="12">match = passphrase found</text>
+  <text x="56" y="414" fill="#8796ab" font-size="11">no network contact needed</text>
+  <path d="M300 338 C 290 338, 280 338, 272 338" stroke="#f87171" stroke-width="2" fill="none" marker-end="url(#kr)"/>
+</svg>

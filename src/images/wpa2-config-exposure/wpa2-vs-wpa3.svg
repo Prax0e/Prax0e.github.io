@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 430" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">
+  <rect width="780" height="430" fill="#0d131c"/>
+  <!-- WPA2 column -->
+  <rect x="30" y="30" width="350" height="372" rx="10" fill="#190f10" stroke="#8a3b3b"/>
+  <text x="205" y="62" fill="#f1f5fa" font-size="17" text-anchor="middle">WPA2-PSK</text>
+  <text x="205" y="84" fill="#8796ab" font-size="12" text-anchor="middle">4-way handshake</text>
+  <g font-size="13" fill="#d6dee9">
+    <text x="55" y="126">M1  ANonce</text>
+    <text x="55" y="152">M2  SNonce + MIC</text>
+    <text x="55" y="178">M3  GTK + MIC</text>
+    <text x="55" y="204">M4  ack</text>
+  </g>
+  <rect x="50" y="110" width="310" height="110" rx="6" fill="none" stroke="#8a3b3b" stroke-dasharray="4 4"/>
+  <text x="205" y="252" fill="#f87171" font-size="13" text-anchor="middle">captured M1 + M2 contain</text>
+  <text x="205" y="272" fill="#f87171" font-size="13" text-anchor="middle">nonces + MIC</text>
+  <text x="205" y="306" fill="#f1f5fa" font-size="14" text-anchor="middle">offline cracking works</text>
+  <text x="205" y="330" fill="#8796ab" font-size="12" text-anchor="middle">strength = passphrase only</text>
+  <text x="205" y="360" fill="#8796ab" font-size="12" text-anchor="middle">no forward secrecy</text>
+  <text x="205" y="382" fill="#8796ab" font-size="12" text-anchor="middle">PMF optional</text>
+  <!-- WPA3 column -->
+  <rect x="400" y="30" width="350" height="372" rx="10" fill="#0d1f1a" stroke="#1f6b4f"/>
+  <text x="575" y="62" fill="#f1f5fa" font-size="17" text-anchor="middle">WPA3-Personal</text>
+  <text x="575" y="84" fill="#8796ab" font-size="12" text-anchor="middle">SAE (Dragonfly)</text>
+  <g font-size="13" fill="#d6dee9">
+    <text x="425" y="126">Commit  (exchange elements)</text>
+    <text x="425" y="152">Confirm (prove the key)</text>
+    <text x="425" y="178">then the 4-way for keys</text>
+  </g>
+  <rect x="420" y="110" width="310" height="84" rx="6" fill="none" stroke="#1f6b4f" stroke-dasharray="4 4"/>
+  <text x="575" y="226" fill="#5eead4" font-size="13" text-anchor="middle">password-authenticated</text>
+  <text x="575" y="246" fill="#5eead4" font-size="13" text-anchor="middle">key exchange (PAKE)</text>
+  <text x="575" y="306" fill="#f1f5fa" font-size="14" text-anchor="middle">capture yields nothing</text>
+  <text x="575" y="330" fill="#8796ab" font-size="12" text-anchor="middle">no offline guessing</text>
+  <text x="575" y="360" fill="#8796ab" font-size="12" text-anchor="middle">forward secrecy</text>
+  <text x="575" y="382" fill="#8796ab" font-size="12" text-anchor="middle">PMF mandatory</text>
+</svg>

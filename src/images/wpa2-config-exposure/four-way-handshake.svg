@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">
+  <rect width="760" height="420" fill="#0d131c"/>
+  <!-- endpoints -->
+  <rect x="60"  y="50" width="170" height="54" rx="8" fill="#151e2b" stroke="#243246" stroke-width="1.5"/>
+  <text x="145" y="83" fill="#f1f5fa" font-size="17" text-anchor="middle">Access Point</text>
+  <rect x="530" y="50" width="170" height="54" rx="8" fill="#151e2b" stroke="#243246" stroke-width="1.5"/>
+  <text x="615" y="83" fill="#f1f5fa" font-size="17" text-anchor="middle">Client (STA)</text>
+  <!-- rails -->
+  <line x1="145" y1="104" x2="145" y2="400" stroke="#243246" stroke-width="1.5"/>
+  <line x1="615" y1="104" x2="615" y2="400" stroke="#243246" stroke-width="1.5"/>
+  <!-- arrow defs -->
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#5eead4"/></marker>
+    <marker id="al" markerWidth="9" markerHeight="9" refX="2" refY="3" orient="auto"><path d="M7,0 L0,3 L7,6 Z" fill="#f5b94a"/></marker>
+  </defs>
+  <!-- M1 AP->STA ANonce -->
+  <line x1="147" y1="150" x2="611" y2="150" stroke="#5eead4" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="381" y="142" fill="#d6dee9" font-size="14" text-anchor="middle">M1 · ANonce</text>
+  <!-- M2 STA->AP SNonce + MIC -->
+  <line x1="613" y1="210" x2="149" y2="210" stroke="#f5b94a" stroke-width="2.5" marker-end="url(#al)"/>
+  <text x="381" y="202" fill="#d6dee9" font-size="14" text-anchor="middle">M2 · SNonce + MIC</text>
+  <!-- M3 AP->STA GTK + MIC -->
+  <line x1="147" y1="270" x2="611" y2="270" stroke="#5eead4" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="381" y="262" fill="#d6dee9" font-size="14" text-anchor="middle">M3 · GTK + MIC</text>
+  <!-- M4 STA->AP ack -->
+  <line x1="613" y1="330" x2="149" y2="330" stroke="#f5b94a" stroke-width="2.5" marker-end="url(#al)"/>
+  <text x="381" y="322" fill="#d6dee9" font-size="14" text-anchor="middle">M4 · ack</text>
+  <!-- capture bracket -->
+  <rect x="300" y="128" width="162" height="104" rx="6" fill="none" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="381" y="372" fill="#f87171" font-size="13" text-anchor="middle">M1+M2 = ANonce, SNonce, MIC</text>
+  <text x="381" y="392" fill="#8796ab" font-size="13" text-anchor="middle">enough to verify a passphrase guess offline</text>
+</svg>

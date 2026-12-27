@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">
+  <rect width="760" height="420" fill="#0d131c"/>
+  <defs>
+    <marker id="g" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8796ab"/></marker>
+    <marker id="r" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#f87171"/></marker>
+  </defs>
+  <!-- real AP -->
+  <rect x="40" y="40" width="200" height="70" rx="10" fill="#10251c" stroke="#1f6b4f" stroke-width="2"/>
+  <text x="140" y="70" fill="#f1f5fa" font-size="15" text-anchor="middle">Real AP</text>
+  <text x="140" y="92" fill="#8796ab" font-size="13" text-anchor="middle">SSID: CoffeeWiFi</text>
+  <!-- rogue AP -->
+  <rect x="40" y="300" width="200" height="80" rx="10" fill="#2a1414" stroke="#8a3b3b" stroke-width="2"/>
+  <text x="140" y="330" fill="#f1f5fa" font-size="15" text-anchor="middle">Rogue AP</text>
+  <text x="140" y="352" fill="#f87171" font-size="13" text-anchor="middle">SSID: CoffeeWiFi</text>
+  <text x="140" y="370" fill="#8796ab" font-size="12" text-anchor="middle">same name, stronger signal</text>
+  <!-- client -->
+  <rect x="330" y="175" width="150" height="70" rx="10" fill="#151e2b" stroke="#243246" stroke-width="1.5"/>
+  <text x="405" y="205" fill="#f1f5fa" font-size="15" text-anchor="middle">Phone</text>
+  <text x="405" y="227" fill="#8796ab" font-size="12" text-anchor="middle">auto-joins by name</text>
+  <!-- portal + creds -->
+  <rect x="560" y="120" width="170" height="70" rx="10" fill="#151e2b" stroke="#243246" stroke-width="1.5"/>
+  <text x="645" y="150" fill="#f1f5fa" font-size="14" text-anchor="middle">Captive portal</text>
+  <text x="645" y="170" fill="#8796ab" font-size="12" text-anchor="middle">&#8220;sign in to continue&#8221;</text>
+  <rect x="560" y="235" width="170" height="60" rx="10" fill="#2a1414" stroke="#8a3b3b" stroke-width="2"/>
+  <text x="645" y="262" fill="#f1f5fa" font-size="14" text-anchor="middle">typed credentials</text>
+  <text x="645" y="282" fill="#f87171" font-size="12" text-anchor="middle">logged by attacker</text>
+  <!-- edges -->
+  <path d="M240 95 C 300 110, 310 180, 330 195" stroke="#8796ab" stroke-width="2" fill="none" marker-end="url(#g)"/>
+  <text x="300" y="135" fill="#8796ab" font-size="11">weaker</text>
+  <path d="M240 345 C 300 330, 310 250, 330 230" stroke="#f87171" stroke-width="2.5" fill="none" marker-end="url(#r)"/>
+  <text x="300" y="300" fill="#f87171" font-size="11">stronger &#8594; wins</text>
+  <path d="M480 200 C 520 190, 530 160, 558 155" stroke="#8796ab" stroke-width="2" fill="none" marker-end="url(#g)"/>
+  <path d="M645 190 V 233" stroke="#f87171" stroke-width="2" fill="none" marker-end="url(#r)"/>
+  <text x="380" y="405" fill="#8796ab" font-size="12" text-anchor="middle">No encryption is broken. The phone trusts a name, and the name is all the attacker had to copy.</text>
+</svg>

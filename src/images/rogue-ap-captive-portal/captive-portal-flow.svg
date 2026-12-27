@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 470" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">
+  <rect width="780" height="470" fill="#0d131c"/>
+  <defs>
+    <marker id="pr" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#5eead4"/></marker>
+    <marker id="pl" markerWidth="9" markerHeight="9" refX="2" refY="3" orient="auto"><path d="M7,0 L0,3 L7,6 Z" fill="#f5b94a"/></marker>
+    <marker id="pd" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#f87171"/></marker>
+  </defs>
+  <text x="40" y="36" fill="#f1f5fa" font-size="18">How the portal opens itself</text>
+  <!-- lifelines -->
+  <rect x="80" y="58" width="180" height="46" rx="8" fill="#151e2b" stroke="#243246"/>
+  <text x="170" y="86" fill="#f1f5fa" font-size="14" text-anchor="middle">Phone (OS)</text>
+  <rect x="520" y="58" width="200" height="46" rx="8" fill="#2a1414" stroke="#8a3b3b"/>
+  <text x="620" y="86" fill="#f1f5fa" font-size="14" text-anchor="middle">Rogue AP + portal</text>
+  <line x1="170" y1="104" x2="170" y2="450" stroke="#243246" stroke-width="1.5"/>
+  <line x1="620" y1="104" x2="620" y2="450" stroke="#243246" stroke-width="1.5"/>
+  <!-- steps -->
+  <text x="172" y="134" fill="#8796ab" font-size="12">joins open SSID (auto)</text>
+  <line x1="172" y1="142" x2="618" y2="142" stroke="#5eead4" stroke-width="2.5" marker-end="url(#pr)"/>
+  <text x="395" y="180" fill="#d6dee9" font-size="13" text-anchor="middle">GET connectivitycheck.gstatic.com/generate_204</text>
+  <line x1="172" y1="190" x2="618" y2="190" stroke="#5eead4" stroke-width="2.5" marker-end="url(#pr)"/>
+  <text x="395" y="228" fill="#d6dee9" font-size="13" text-anchor="middle">302 redirect  ->  portal URL</text>
+  <text x="395" y="246" fill="#8796ab" font-size="11" text-anchor="middle">(expected 204 never arrives)</text>
+  <line x1="618" y1="254" x2="172" y2="254" stroke="#f5b94a" stroke-width="2.5" marker-end="url(#pl)"/>
+  <!-- self action -->
+  <rect x="78" y="276" width="184" height="40" rx="6" fill="#151e2b" stroke="#243246"/>
+  <text x="170" y="301" fill="#5eead4" font-size="12" text-anchor="middle">OS auto-opens the page</text>
+  <text x="395" y="352" fill="#d6dee9" font-size="13" text-anchor="middle">POST /login  (email + password)</text>
+  <line x1="172" y1="360" x2="618" y2="360" stroke="#f87171" stroke-width="2.5" marker-end="url(#pd)"/>
+  <!-- log -->
+  <rect x="520" y="382" width="200" height="40" rx="6" fill="#2a1414" stroke="#8a3b3b"/>
+  <text x="620" y="407" fill="#f87171" font-size="12" text-anchor="middle">credentials logged</text>
+  <text x="395" y="448" fill="#8796ab" font-size="12" text-anchor="middle">No crypto was touched. The OS did every step on its own.</text>
+</svg>
