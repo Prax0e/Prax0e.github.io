@@ -3,8 +3,8 @@ title: "From UART to root on a TP-Link TL-WR850N"
 date: 2026-12-27
 tags: [Hardware, IoT, UART]
 excerpt: "A cheap router, a labelled serial header, and a login I couldn't pass, so I pulled the flash off the board and read the password out of it instead."
-cover: /images/tl-wr850n-uart-cover.svg
-coverAlt: "Abstract circuit-trace artwork"
+cover: /images/tl-wr850n-uart-cover.jpg
+coverAlt: "TP-Link TL-WR850N with its PCB exposed and UART wires attached to the serial header"
 ---
 
 Cheap routers are the easiest hardware you'll ever get root on, and the TL-WR850N is a good example of why. It cost almost nothing, it had been sitting in a drawer since my last ISP swap, and TP-Link had left me a fully labelled serial header on the PCB: TX, RX, GND, VCC, silk-screened like an invitation.
