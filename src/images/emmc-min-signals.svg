@@ -1,0 +1,56 @@
+<svg viewBox="0 0 820 400" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">
+  <defs>
+    <style>
+      .bg{fill:#0d1117}
+      .panel{fill:#161b22;stroke:#30363d;stroke-width:1.5}
+      .tb{fill:#c9d1d9;font-size:16px;font-weight:700}
+      .t{fill:#c9d1d9;font-size:14px}
+      .m{fill:#8b949e;font-size:11.5px}
+      .g{fill:#3fb950;font-size:13px;font-weight:700}
+      .pwr{stroke:#f85149;stroke-width:2;fill:none}
+      .clk{stroke:#d29922;stroke-width:2;fill:none}
+      .dat{stroke:#58a6ff;stroke-width:2;fill:none}
+      .lp{fill:#f85149;font-size:12px;font-weight:700}
+      .lc{fill:#d29922;font-size:12px;font-weight:700}
+      .ld{fill:#58a6ff;font-size:12px;font-weight:700}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="820" height="400"/>
+  <text class="tb" x="24" y="34">Minimum signals to read an eMMC off-board</text>
+  <text class="m" x="24" y="54" font-size="12">In 1-bit mode you only need DAT0: these six balls must reball cleanly, or the chip won't enumerate (or lies about its size).</text>
+
+  <!-- eMMC -->
+  <rect class="panel" x="60" y="96" width="210" height="240" rx="8"/>
+  <text class="g" x="165" y="128" text-anchor="middle">eMMC (BGA-153)</text>
+  <text class="m" x="165" y="146" text-anchor="middle">0.5 mm pitch</text>
+  <!-- ball grid hint -->
+  <g fill="#30363d">
+    <circle cx="95" cy="300" r="3"/><circle cx="110" cy="300" r="3"/><circle cx="125" cy="300" r="3"/><circle cx="140" cy="300" r="3"/>
+    <circle cx="95" cy="315" r="3"/><circle cx="110" cy="315" r="3"/><circle cx="125" cy="315" r="3"/><circle cx="140" cy="315" r="3"/>
+    <circle cx="200" cy="300" r="3"/><circle cx="215" cy="300" r="3"/><circle cx="230" cy="300" r="3"/><circle cx="245" cy="300" r="3"/>
+    <circle cx="200" cy="315" r="3"/><circle cx="215" cy="315" r="3"/><circle cx="230" cy="315" r="3"/><circle cx="245" cy="315" r="3"/>
+  </g>
+
+  <!-- reader -->
+  <rect class="panel" x="560" y="96" width="200" height="240" rx="8"/>
+  <text class="g" x="660" y="128" text-anchor="middle">USB eMMC reader</text>
+  <text class="m" x="660" y="146" text-anchor="middle">supplies VCC + VCCQ</text>
+
+  <!-- signals -->
+  <line class="pwr" x1="270" y1="175" x2="560" y2="175"/>
+  <text class="lp" x="300" y="169">VCC  3.3 V</text>
+  <line class="pwr" x1="270" y1="200" x2="560" y2="200"/>
+  <text class="lp" x="300" y="194">VCCQ  1.8 / 3.3 V</text>
+  <line class="pwr" x1="270" y1="225" x2="560" y2="225"/>
+  <text class="lp" x="300" y="219">GND</text>
+
+  <line class="clk" x1="270" y1="255" x2="560" y2="255"/>
+  <text class="lc" x="300" y="249">CLK</text>
+  <line class="dat" x1="270" y1="280" x2="560" y2="280"/>
+  <text class="ld" x="300" y="274">CMD</text>
+  <line class="dat" x1="270" y1="305" x2="560" y2="305"/>
+  <text class="ld" x="300" y="299">DAT0   (DAT1-7 only add speed)</text>
+
+  <!-- legend -->
+  <text class="m" x="24" y="372"><tspan fill="#f85149">■</tspan> power / ground   <tspan fill="#d29922">■</tspan> clock   <tspan fill="#58a6ff">■</tspan> command / data</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg viewBox="0 0 820 440" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">
+  <defs>
+    <marker id="arp" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#8b949e"/>
+    </marker>
+    <style>
+      .bg{fill:#0d1117}
+      .tb{fill:#c9d1d9;font-size:16px;font-weight:700}
+      .h{fill:#3fb950;font-size:13px;font-weight:700}
+      .t{fill:#c9d1d9;font-size:12.5px}
+      .m{fill:#8b949e;font-size:11px}
+      .cell{fill:#1c2330;stroke:#30363d;stroke-width:1.2}
+      .dash{stroke:#8b949e;stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="820" height="440"/>
+  <text class="tb" x="24" y="34">Two layers both called "partition"</text>
+
+  <!-- Layer 1: hardware -->
+  <text class="h" x="24" y="72">1 · Hardware partitions  (eMMC / JESD84, selected via EXT_CSD)</text>
+  <g>
+    <rect x="24" y="86" width="96" height="52" rx="6" fill="#1c2330" stroke="#d29922" stroke-width="1.5"/>
+    <text class="t" x="72" y="110" text-anchor="middle" font-size="12">Boot0</text>
+    <text class="m" x="72" y="126" text-anchor="middle">bootloader</text>
+
+    <rect x="126" y="86" width="96" height="52" rx="6" fill="#1c2330" stroke="#d29922" stroke-width="1.5"/>
+    <text class="t" x="174" y="110" text-anchor="middle" font-size="12">Boot1</text>
+    <text class="m" x="174" y="126" text-anchor="middle">bootloader</text>
+
+    <rect x="228" y="86" width="110" height="52" rx="6" fill="#1c2330" stroke="#f85149" stroke-width="1.5"/>
+    <text class="t" x="283" y="110" text-anchor="middle" font-size="12">RPMB</text>
+    <text class="m" x="283" y="126" text-anchor="middle">authenticated</text>
+
+    <rect x="344" y="86" width="452" height="52" rx="6" fill="#1c2330" stroke="#3fb950" stroke-width="1.8"/>
+    <text class="t" x="570" y="110" text-anchor="middle" font-size="12">User area: the big one, and what a plain dd reads</text>
+    <text class="m" x="570" y="126" text-anchor="middle">holds its own GPT with all the logical partitions inside</text>
+  </g>
+
+  <!-- expand arrow -->
+  <line class="dash" x1="400" y1="138" x2="400" y2="186" marker-end="url(#arp)"/>
+  <text class="m" x="412" y="168">expands into →</text>
+
+  <!-- Layer 2: GPT inside user area -->
+  <text class="h" x="24" y="210">2 · Logical partitions  (GPT inside the user area, what mmls / binwalk show)</text>
+  <g font-size="11.5">
+    <!-- row a -->
+    <rect class="cell" x="24"  y="226" width="150" height="46" rx="5"/>
+    <text class="t" x="99" y="248" text-anchor="middle">aboot / sbl</text>
+    <text class="m" x="99" y="263" text-anchor="middle">2nd-stage loader</text>
+
+    <rect class="cell" x="182" y="226" width="150" height="46" rx="5"/>
+    <text class="t" x="257" y="248" text-anchor="middle">boot</text>
+    <text class="m" x="257" y="263" text-anchor="middle">kernel + ramdisk</text>
+
+    <rect class="cell" x="340" y="226" width="150" height="46" rx="5"/>
+    <text class="t" x="415" y="248" text-anchor="middle">recovery</text>
+    <text class="m" x="415" y="263" text-anchor="middle">recovery image</text>
+
+    <rect class="cell" x="498" y="226" width="150" height="46" rx="5"/>
+    <text class="t" x="573" y="248" text-anchor="middle">system</text>
+    <text class="m" x="573" y="263" text-anchor="middle">OS, read-only</text>
+
+    <rect class="cell" x="656" y="226" width="140" height="46" rx="5"/>
+    <text class="t" x="726" y="248" text-anchor="middle">vendor</text>
+    <text class="m" x="726" y="263" text-anchor="middle">HAL / drivers</text>
+
+    <!-- row b -->
+    <rect class="cell" x="24"  y="282" width="150" height="46" rx="5"/>
+    <text class="t" x="99" y="304" text-anchor="middle">modem / radio</text>
+    <text class="m" x="99" y="319" text-anchor="middle">baseband fw</text>
+
+    <rect class="cell" x="182" y="282" width="150" height="46" rx="5"/>
+    <text class="t" x="257" y="304" text-anchor="middle">persist</text>
+    <text class="m" x="257" y="319" text-anchor="middle">calibration</text>
+
+    <rect class="cell" x="340" y="282" width="150" height="46" rx="5"/>
+    <text class="t" x="415" y="304" text-anchor="middle">cache</text>
+    <text class="m" x="415" y="319" text-anchor="middle">OTA scratch</text>
+
+    <rect x="498" y="282" width="298" height="46" rx="5" fill="#1c2330" stroke="#58a6ff" stroke-width="1.6"/>
+    <text class="t" x="647" y="304" text-anchor="middle">userdata</text>
+    <text class="m" x="647" y="319" text-anchor="middle">apps + user files: usually the encrypted one</text>
+  </g>
+
+  <text class="m" x="24" y="366">Names and count vary by device; this is a typical Android layout. The eMMC controller doesn't know or care about the GPT,</text>
+  <text class="m" x="24" y="384">to it the user area is one flat block device. The GPT is just the first sectors of that block, same as any disk.</text>
+  <text class="m" x="24" y="410" font-size="11"><tspan fill="#d29922">■</tspan> boot partitions   <tspan fill="#f85149">■</tspan> replay-protected   <tspan fill="#3fb950">■</tspan> user area   <tspan fill="#58a6ff">■</tspan> typically encrypted</text>
+</svg>
