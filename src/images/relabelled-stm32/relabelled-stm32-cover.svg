@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="ui-monospace,Menlo,monospace">
+<rect width="1600" height="900" fill="#0a0f16"/>
+<defs><radialGradient id="g" cx="28%" cy="24%" r="92%"><stop offset="0%" stop-color="#12202e"/><stop offset="100%" stop-color="#0a0f16"/></radialGradient></defs>
+<rect width="1600" height="900" fill="url(#g)"/>
+<text x="120" y="300" fill="#e6edf3" font-size="80" font-weight="bold">The chip that lied</text>
+<text x="120" y="398" fill="#e6edf3" font-size="80" font-weight="bold">about its name</text>
+<text x="124" y="470" fill="#9fb0c3" font-size="30">Catching a relabelled STM32 by asking the silicon directly</text>
+<text x="124" y="636" fill="#9fb0c3" font-size="29">marking .......... STM32F411</text>
+<text x="124" y="686" fill="#3fb98b" font-size="29">DEV_ID 0x423 .... STM32F401</text>
+<text x="124" y="736" fill="#3fb98b" font-size="29">flash ............ 256 KiB, not 512</text>
+<text x="1480" y="840" fill="#5a6674" font-size="24" text-anchor="end">prax0e.github.io</text>
+</svg>
