@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="ui-monospace,Menlo,monospace">
+<rect width="1600" height="900" fill="#0a0f16"/>
+<defs><radialGradient id="g" cx="28%" cy="24%" r="92%"><stop offset="0%" stop-color="#12202e"/><stop offset="100%" stop-color="#0a0f16"/></radialGradient></defs>
+<rect width="1600" height="900" fill="url(#g)"/>
+<text x="120" y="300" fill="#e6edf3" font-size="78" font-weight="bold">Most of my faults</text>
+<text x="120" y="398" fill="#cf6b6b" font-size="78" font-weight="bold">were not faults</text>
+<text x="124" y="470" fill="#9fb0c3" font-size="30">Reading a voltage-glitch campaign without fooling yourself</text>
+<text x="124" y="640" fill="#cf6b6b" font-size="30">headline "fault" rate .......... 30.1%</text>
+<text x="124" y="690" fill="#d4af37" font-size="30">resets, stale and CRC noise ..... 28.8%</text>
+<text x="124" y="740" fill="#3fb98b" font-size="30">real controlled faults .......... 1.29%</text>
+<text x="1480" y="840" fill="#5a6674" font-size="24" text-anchor="end">prax0e.github.io</text>
+</svg>
