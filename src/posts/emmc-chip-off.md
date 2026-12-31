@@ -225,3 +225,14 @@ The contrast is the whole point for a defender: the phone gave up its storage be
 - **ARM Trusted Firmware-A, Trusted Board Boot Requirements (TBBR)**, for the verified-boot certificate chain. <https://trustedfirmware-a.readthedocs.io/>
 - **ETSI EN 303 645**: Cyber Security for Consumer IoT, Baseline Requirements (secure storage of sensitive security parameters).
 - Companion read: [UART to root on the TP-Link TL-WR850N](/tl-wr850n-uart/), the in-circuit end of the same spectrum.
+
+## Cheat sheet
+
+A one-page eMMC chip-off reference, free to save and share: what it is, the key registers and regions, the removal-to-analysis process, the tools, and the firmware pipeline, all on a single sheet.
+
+<figure>
+  <a href="/images/emmc-chip-off-cheatsheet.png">
+    <img src="/images/emmc-chip-off-cheatsheet.png" alt="eMMC chip-off high-level cheat sheet: what it is, key concepts, the ten-step process, architecture, tools required, and the firmware-analysis pipeline">
+  </a>
+  <figcaption>Click to open full size, then right-click to save.</figcaption>
+</figure>
