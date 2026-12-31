@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#7d8794"/></marker>
+  </defs>
+  <rect width="860" height="330" fill="#0d131c"/>
+  <text x="430" y="30" fill="#9fb0c3" font-size="15" text-anchor="middle">Same signature check, two callers, one forgets the floor</text>
+
+  <rect x="60" y="70" width="320" height="180" rx="8" fill="#101a24" stroke="#1f6b4f" stroke-width="2"/>
+  <text x="220" y="98" fill="#3fb98b" font-size="14" text-anchor="middle">normal update path</text>
+  <text x="220" y="128" fill="#9fb0c3" font-size="12" text-anchor="middle">floor = version_floor_read()</text>
+  <text x="220" y="150" fill="#9fb0c3" font-size="12" text-anchor="middle">image_verify(img, floor)</text>
+  <text x="220" y="172" fill="#9fb0c3" font-size="12" text-anchor="middle">on success, advance floor</text>
+  <rect x="100" y="192" width="240" height="38" rx="6" fill="#10251c" stroke="#1f6b4f"/>
+  <text x="220" y="216" fill="#3fb98b" font-size="12" text-anchor="middle">v9 over v13 → REJECT</text>
+
+  <rect x="480" y="70" width="320" height="180" rx="8" fill="#1a1012" stroke="#8a3b3b" stroke-width="2"/>
+  <text x="640" y="98" fill="#cf6b6b" font-size="14" text-anchor="middle">service / recovery path</text>
+  <text x="640" y="128" fill="#9fb0c3" font-size="12" text-anchor="middle">reachable over UART at reset</text>
+  <text x="640" y="150" fill="#9fb0c3" font-size="12" text-anchor="middle">image_verify(img, 0)</text>
+  <text x="640" y="172" fill="#9fb0c3" font-size="12" text-anchor="middle">floor passed as zero</text>
+  <rect x="520" y="192" width="240" height="38" rx="6" fill="#2a1414" stroke="#8a3b3b"/>
+  <text x="640" y="216" fill="#cf6b6b" font-size="12" text-anchor="middle">v9 over v13 → ACCEPTED</text>
+
+  <text x="430" y="292" fill="#7d8794" font-size="12" text-anchor="middle">Both call the same verify. The recovery path hands it a floor of 0,</text>
+  <text x="430" y="311" fill="#7d8794" font-size="12" text-anchor="middle">so every signed version, including a known-vulnerable one, is accepted.</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="ui-monospace,Menlo,monospace">
+  <rect width="1600" height="900" fill="#0a0f16"/>
+  <rect x="0" y="0" width="1600" height="900" fill="url(#g)"/>
+  <defs><radialGradient id="g" cx="30%" cy="25%" r="90%"><stop offset="0%" stop-color="#12202e"/><stop offset="100%" stop-color="#0a0f16"/></radialGradient></defs>
+  <text x="120" y="300" fill="#e6edf3" font-size="74" font-weight="bold">Signed, verified,</text>
+  <text x="120" y="392" fill="#e6edf3" font-size="74" font-weight="bold">and still not the</text>
+  <text x="120" y="484" fill="#cf6b6b" font-size="74" font-weight="bold">code that ran</text>
+  <text x="124" y="560" fill="#9fb0c3" font-size="30">A secure-boot bug where the bytes you check</text>
+  <text x="124" y="602" fill="#9fb0c3" font-size="30">are not the bytes you install</text>
+  <g font-size="22" fill="#3fb98b">
+    <text x="124" y="700">verify:  offset 0x100   (signed)</text>
+    <text x="124" y="736" fill="#cf6b6b">install: offset 0x2100  (unsigned)</text>
+  </g>
+  <text x="1480" y="840" fill="#5a6674" font-size="24" text-anchor="end">prax0e.github.io</text>
+</svg>
